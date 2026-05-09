@@ -117,7 +117,10 @@ def _system_timezone(system: Any) -> ZoneInfo:
     if isinstance(tz, ZoneInfo):
         return tz
     if isinstance(tz, str):
-        return ZoneInfo(tz)
+        try:
+            return ZoneInfo(tz)
+        except Exception:
+            pass  # unrecognised string (e.g. repr of ZoneInfo from fixture JSON)
     return ZoneInfo("Europe/Berlin")  # fixture timezone fallback
 
 
@@ -134,5 +137,80 @@ async def _collect_energy_samples(
     end: datetime,
     device_uuid: str | None,
 ) -> list[dict[str, Any]]:
-    """Placeholder. Task 17 replaces this with a real api.get_data_by_device call."""
-    return []
+    """Sum get_data_by_device buckets per (device, operation_mode), normalized to kWh."""
+    current_system = getattr(system, "current_system", None)
+    if current_system is None:
+        return []
+
+    candidate_devices: list[Any] = []
+    for key in ("primary_heat_generator", "electric_backup_heater"):
+        d = getattr(current_system, key, None)
+        if d is not None:
+            candidate_devices.append(d)
+    candidate_devices.extend(getattr(current_system, "secondary_heat_generators", []) or [])
+
+    # bucket: (device_uuid, operation_mode) -> totals dict
+    buckets: dict[tuple[str, str], dict[str, Any]] = {}
+
+    async with client.api() as api:
+        for device in candidate_devices:
+            d_uuid = getattr(device, "device_uuid", None)
+            if device_uuid and d_uuid != device_uuid:
+                continue
+            product = getattr(device, "product_name", None)
+
+            async def _fetch(_device: Any = device, _api: Any = api) -> list[Any]:  # capture by default arg
+                results: list[Any] = []
+                async for b in _api.get_data_by_device(_device, data_from=start, data_to=end):
+                    results.append(b)
+                return results
+
+            data_results = await client.with_retry(_fetch)
+
+            bkey: tuple[str, str]
+            for b in data_results:
+                op = getattr(b, "operation_mode", None) or "UNKNOWN"
+                vt = getattr(b, "value_type", None) or "UNKNOWN"
+                bkey = (d_uuid or "?", op)
+                entry = buckets.setdefault(
+                    bkey,
+                    {
+                        "device_uuid": d_uuid,
+                        "product_name": product,
+                        "operation_mode": op,
+                        "consumed_electrical_energy_kwh": 0.0,
+                        "earned_environment_energy_kwh": 0.0,
+                        "heat_generated_kwh": 0.0,
+                    },
+                )
+                value_kwh = _sum_bucket_to_kwh(b)
+                if vt == "CONSUMED_ELECTRICAL_ENERGY":
+                    entry["consumed_electrical_energy_kwh"] += value_kwh
+                elif vt == "EARNED_ENVIRONMENT_ENERGY":
+                    entry["earned_environment_energy_kwh"] += value_kwh
+                elif vt == "HEAT_GENERATED":
+                    entry["heat_generated_kwh"] += value_kwh
+
+    return list(buckets.values())
+
+
+def _sum_bucket_to_kwh(b: Any) -> float:
+    """Sum a bucket's per-timestamp values, normalizing to kWh.
+
+    DeviceData.data is list[DeviceDataBucket]; each bucket has a ``value``
+    attribute (float | None).  The real myPyllant API returns values in kWh
+    already, so no unit conversion is applied unless the bucket carries an
+    explicit ``unit`` attribute set to a Wh variant.
+    """
+    points = getattr(b, "data", []) or []
+    total = 0.0
+    for p in points:
+        # Real DeviceDataBucket: attribute access.  Stub fallback: dict access.
+        v = p.get("value") if isinstance(p, dict) else getattr(p, "value", None)
+        if v is None:
+            continue
+        total += float(v)
+    unit = (getattr(b, "unit", "") or "").lower()
+    if unit in ("wh", "watt-hour", "watt_hour"):
+        total /= 1000.0
+    return total
