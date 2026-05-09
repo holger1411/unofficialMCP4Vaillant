@@ -13,15 +13,53 @@ from __future__ import annotations
 import asyncio
 import contextlib
 import logging
+import random
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any, Protocol
 
 from ..config import ServerConfig
-from ..utils.errors import VaillantAuthError, VaillantConnectionError
+from ..utils.errors import (
+    VaillantApiError,
+    VaillantAuthError,
+    VaillantConnectionError,
+    VaillantRateLimitError,
+)
 
 log = logging.getLogger(__name__)
 
+# Module-level sleep reference — tests can monkeypatch `_sleep` to avoid real delays.
+_sleep = asyncio.sleep
+
 _AUTH_EXC_CLASS_NAMES = {"AuthenticationFailed", "PermissionError"}
+
+
+def _is_rate_limit(exc: BaseException) -> bool:
+    if getattr(exc, "status", None) == 429:
+        return True
+    return "429" in str(exc)
+
+
+def _extract_retry_after(exc: BaseException) -> float | None:
+    headers = getattr(exc, "headers", None) or {}
+    raw = headers.get("Retry-After") if isinstance(headers, dict) else None
+    if raw is None:
+        return None
+    try:
+        return float(raw)
+    except (TypeError, ValueError):
+        return None
+
+
+def _is_transient(exc: BaseException) -> bool:
+    if isinstance(exc, asyncio.TimeoutError):
+        return True
+    name = type(exc).__name__
+    if name in {"ClientConnectionError", "ServerDisconnectedError", "ClientPayloadError"}:
+        return True
+    status = getattr(exc, "status", None)
+    if isinstance(status, int) and 500 <= status < 600:
+        return True
+    return False
 
 
 class _ApiFactory(Protocol):
@@ -116,6 +154,37 @@ class VaillantClient:
         # We do not await close here to avoid blocking on their work.
         with contextlib.suppress(Exception):
             await failed.__aexit__(None, None, None)
+
+    async def with_retry(
+        self,
+        fn: Callable[[], Awaitable[Any]],
+        *,
+        max_attempts: int = 3,
+        base_delay: float = 1.0,
+    ) -> Any:
+        """Retry `fn` on transient errors with jittered exponential backoff."""
+        last_exc: BaseException | None = None
+        for attempt in range(1, max_attempts + 1):
+            try:
+                return await fn()
+            except Exception as exc:
+                if _is_rate_limit(exc):
+                    retry_after = _extract_retry_after(exc)
+                    raise VaillantRateLimitError(
+                        f"rate limited by upstream: {exc}",
+                        retry_after_seconds=retry_after,
+                    ) from exc
+                if not _is_transient(exc) or attempt == max_attempts:
+                    last_exc = exc
+                    break
+                delay = base_delay * (2 ** (attempt - 1))
+                delay *= 1.0 + random.uniform(-0.2, 0.2)
+                log.info("transient error %r on attempt %d, sleeping %.2fs", exc, attempt, delay)
+                await _sleep(delay)
+                last_exc = exc
+        if isinstance(last_exc, VaillantApiError):
+            raise last_exc
+        raise VaillantConnectionError(f"call failed after {max_attempts} attempts: {last_exc}") from last_exc
 
     async def close(self) -> None:
         if self._api is None:

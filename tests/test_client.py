@@ -1,12 +1,17 @@
 from __future__ import annotations
 
 import asyncio
+import typing
 from typing import Any
 
 import pytest
 
 from vaillant_mcp_server.config import ServerConfig
-from vaillant_mcp_server.utils.errors import VaillantAuthError
+from vaillant_mcp_server.utils.errors import (
+    VaillantAuthError,
+    VaillantConnectionError,
+    VaillantRateLimitError,
+)
 from vaillant_mcp_server.vaillant.client import VaillantClient
 
 
@@ -122,3 +127,58 @@ async def test_concurrent_callers_share_one_login(cfg):
 
     await asyncio.gather(*[use() for _ in range(5)])
     assert len(apis) == 1  # only one login despite concurrent callers
+
+
+@pytest.mark.asyncio
+async def test_retries_on_transient_then_succeeds(cfg, monkeypatch):
+    monkeypatch.setattr(
+        "vaillant_mcp_server.vaillant.client._sleep",
+        lambda *_: asyncio.sleep(0),
+    )
+    state = {"count": 0}
+
+    async def flaky():
+        state["count"] += 1
+        if state["count"] < 3:
+            raise asyncio.TimeoutError()
+        return "ok"
+
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: FakeApi())
+    result = await client.with_retry(flaky)
+    assert result == "ok"
+    assert state["count"] == 3
+
+
+@pytest.mark.asyncio
+async def test_gives_up_after_max_retries(cfg, monkeypatch):
+    monkeypatch.setattr(
+        "vaillant_mcp_server.vaillant.client._sleep",
+        lambda *_: asyncio.sleep(0),
+    )
+
+    async def always_fail():
+        raise asyncio.TimeoutError("nope")
+
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: FakeApi())
+    with pytest.raises(VaillantConnectionError):
+        await client.with_retry(always_fail)
+
+
+@pytest.mark.asyncio
+async def test_rate_limit_raises_dedicated_error(cfg, monkeypatch):
+    monkeypatch.setattr(
+        "vaillant_mcp_server.vaillant.client._sleep",
+        lambda *_: asyncio.sleep(0),
+    )
+
+    class FakeRateLimit(Exception):
+        status = 429
+        headers: typing.ClassVar[dict[str, str]] = {"Retry-After": "7"}
+
+    async def rate_limited():
+        raise FakeRateLimit("429 too many")
+
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: FakeApi())
+    with pytest.raises(VaillantRateLimitError) as ei:
+        await client.with_retry(rate_limited, max_attempts=2)
+    assert ei.value.retry_after_seconds == 7
