@@ -66,6 +66,7 @@ files = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 asyncio_mode = "auto"
+pythonpath = ["src"]
 markers = [
   "integration: live API tests, requires .env, opt in via -m integration",
 ]
