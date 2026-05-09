@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      runtime:
+        patterns: ["mcp", "myPyllant", "aiohttp", "cachetools", "python-dateutil"]
+      dev:
+        patterns: ["pytest*", "ruff", "mypy", "types-*"]
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
