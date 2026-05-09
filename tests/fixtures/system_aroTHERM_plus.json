@@ -1,0 +1,983 @@
+{
+  "__type__": "System",
+  "id": "00000000-0000-0000-0000-000000000001",
+  "state": {
+    "circuits": [
+      {
+        "calculated_energy_manager_state": "HEATING_STANDBY",
+        "circuit_state": "STANDBY",
+        "current_circuit_flow_temperature": 29.5,
+        "heating_circuit_flow_setpoint": 0.0,
+        "index": 0
+      }
+    ],
+    "dhw": [
+      {
+        "current_dhw_temperature": 55.0,
+        "current_special_function": "REGULAR",
+        "index": 255
+      }
+    ],
+    "system": {
+      "energy_manager_state": "STANDBY",
+      "outdoor_temperature": 16.414062,
+      "outdoor_temperature_average24h": 12.9453125,
+      "system_off": false,
+      "system_water_pressure": 1.7
+    },
+    "ventilation": [],
+    "zones": [
+      {
+        "current_room_humidity": 52.0,
+        "current_room_temperature": 22.85,
+        "current_special_function": "NONE",
+        "desired_room_temperature_setpoint": 0.0,
+        "desired_room_temperature_setpoint_heating": 0.0,
+        "index": 0,
+        "quick_veto_end_date_time": "1970-01-01T00:00:00Z",
+        "quick_veto_start_date_time": "1970-01-01T00:00:00Z"
+      }
+    ]
+  },
+  "configuration": {
+    "circuits": [
+      {
+        "epsilon": 2.0,
+        "heat_demand_limited_by_outside_temperature": 13.0,
+        "heating_circuit_flow_setpoint_excess_offset": 0.0,
+        "heating_curve": 0.3,
+        "heating_flow_temperature_maximum_setpoint": 45.0,
+        "heating_flow_temperature_minimum_setpoint": 15.0,
+        "index": 0,
+        "room_temperature_control_mode": "THERMOSTAT_FUNCTION",
+        "set_back_mode_enabled": false,
+        "calculated_energy_manager_state": "HEATING_STANDBY",
+        "circuit_state": "STANDBY",
+        "current_circuit_flow_temperature": 29.5,
+        "heating_circuit_flow_setpoint": 0.0,
+        "heating_circuit_type": "DIRECT_HEATING_CIRCUIT",
+        "mixer_circuit_type_external": "HEATING"
+      }
+    ],
+    "dhw": [
+      {
+        "holiday_end_date_time": "2025-04-18T05:54:00Z",
+        "holiday_start_date_time": "2025-04-11T05:54:00Z",
+        "index": 255,
+        "operation_mode_dhw": "MANUAL",
+        "tapping_setpoint": 55.0,
+        "time_program_circulation_pump": {
+          "friday": [
+            "<...truncated at depth 6>"
+          ],
+          "meta_info": {
+            "max_slots_per_day": "<...truncated at depth 6>",
+            "min_slots_per_day": "<...truncated at depth 6>",
+            "setpoint_required_per_slot": "<...truncated at depth 6>"
+          },
+          "monday": [
+            "<...truncated at depth 6>"
+          ],
+          "saturday": [
+            "<...truncated at depth 6>"
+          ],
+          "sunday": [
+            "<...truncated at depth 6>"
+          ],
+          "thursday": [
+            "<...truncated at depth 6>"
+          ],
+          "tuesday": [
+            "<...truncated at depth 6>"
+          ],
+          "wednesday": [
+            "<...truncated at depth 6>"
+          ]
+        },
+        "time_program_dhw": {
+          "friday": [
+            "<...truncated at depth 6>"
+          ],
+          "meta_info": {
+            "max_slots_per_day": "<...truncated at depth 6>",
+            "min_slots_per_day": "<...truncated at depth 6>",
+            "setpoint_required_per_slot": "<...truncated at depth 6>"
+          },
+          "monday": [
+            "<...truncated at depth 6>"
+          ],
+          "saturday": [
+            "<...truncated at depth 6>"
+          ],
+          "sunday": [
+            "<...truncated at depth 6>"
+          ],
+          "thursday": [
+            "<...truncated at depth 6>"
+          ],
+          "tuesday": [
+            "<...truncated at depth 6>"
+          ],
+          "wednesday": [
+            "<...truncated at depth 6>"
+          ]
+        },
+        "current_dhw_temperature": 55.0,
+        "current_special_function": "REGULAR",
+        "max_setpoint": 70.0,
+        "min_setpoint": 35.0
+      }
+    ],
+    "system": {
+      "adaptive_heating_curve": false,
+      "alternative_point": -21.0,
+      "continuous_heating_room_setpoint": 20.0,
+      "continuous_heating_start_setpoint": -26.0,
+      "dhw_bivalence_point": -7.0,
+      "dhw_flow_setpoint_offset": 10.0,
+      "dhw_hysteresis": 10.0,
+      "dhw_maximum_loading_time": 90,
+      "dhw_maximum_temperature": 80.0,
+      "heating_circuit_bivalence_point": -5.0,
+      "hybrid_control_strategy": "BIVALENCE_POINT",
+      "manual_cooling_end_date": "2018-12-31T23:00:00Z",
+      "manual_cooling_start_date": "2018-12-31T23:00:00Z",
+      "max_flow_setpoint_hp_error": 25.0,
+      "maximum_preheating_time": 0,
+      "paralell_tank_loading_allowed": false
+    },
+    "ventilation": [],
+    "zones": [
+      {
+        "cooling": {},
+        "general": {
+          "holiday_end_date_time": "2025-04-18T05:54:00Z",
+          "holiday_setpoint": 15.0,
+          "holiday_start_date_time": "2025-04-11T05:54:00Z",
+          "name": "Zone 1"
+        },
+        "heating": {
+          "manual_mode_setpoint_heating": 21.5,
+          "operation_mode_heating": "MANUAL",
+          "set_back_temperature": 15.0,
+          "time_program_heating": {
+            "friday": "<...truncated at depth 6>",
+            "meta_info": "<...truncated at depth 6>",
+            "monday": "<...truncated at depth 6>",
+            "saturday": "<...truncated at depth 6>",
+            "sunday": "<...truncated at depth 6>",
+            "thursday": "<...truncated at depth 6>",
+            "tuesday": "<...truncated at depth 6>",
+            "wednesday": "<...truncated at depth 6>"
+          }
+        },
+        "index": 0,
+        "current_room_humidity": 52.0,
+        "current_room_temperature": 22.85,
+        "current_special_function": "NONE",
+        "desired_room_temperature_setpoint": 0.0,
+        "desired_room_temperature_setpoint_heating": 0.0,
+        "quick_veto_end_date_time": "1970-01-01T00:00:00Z",
+        "quick_veto_start_date_time": "1970-01-01T00:00:00Z",
+        "associated_circuit_index": 0,
+        "is_active": true,
+        "is_cooling_allowed": false,
+        "zone_binding": "CENTRAL_CONTROL"
+      }
+    ]
+  },
+  "home": {
+    "__type__": "Home",
+    "country_code": "DE",
+    "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+    "nomenclature": "VR 921",
+    "serial_number": "00000000000000000000A0",
+    "state": "CLAIMED",
+    "system_id": "00000000-0000-0000-0000-000000000001",
+    "home_name": "Test Home",
+    "address": {
+      "street": "Example Street 1",
+      "extension": null,
+      "city": "Exampleton",
+      "postal_code": "00000",
+      "country_code": "DE"
+    },
+    "product_information": "VR921",
+    "migration_state": null,
+    "cag": false,
+    "firmware_version": "357.40.39",
+    "firmware": {
+      "version": "357.40.39",
+      "connected_to_old_io_t_platform": null,
+      "update_enabled": true,
+      "update_required": false
+    },
+    "product_metadata": {
+      "product_type": "VR921",
+      "production_year": "23",
+      "production_week": "43",
+      "article_number": "0020260965"
+    },
+    "extra_fields": {
+      "migration_finished_at": null,
+      "child_devices": [],
+      "online_state": "ONLINE"
+    }
+  },
+  "brand": "vaillant",
+  "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+  "control_identifier": "tli",
+  "connected": null,
+  "diagnostic_trouble_codes": null,
+  "properties": {
+    "circuits": [
+      {
+        "heating_circuit_type": "DIRECT_HEATING_CIRCUIT",
+        "index": 0,
+        "mixer_circuit_type_external": "HEATING"
+      }
+    ],
+    "dhw": [
+      {
+        "index": 255,
+        "max_setpoint": 70.0,
+        "min_setpoint": 35.0
+      }
+    ],
+    "system": {
+      "backup_heater_allowed_for": "DHW_AND_HEATING",
+      "backup_heater_type": "CONDENSING",
+      "controller_type": "VRC720",
+      "dhw_hysteresis_maximum": 20.0,
+      "dhw_hysteresis_minimum": 1.0,
+      "energy_provide_power_cut_behavior": "DISABLE_HEATPUMP_AND_BACKUP_HEATER",
+      "external_energy_management_activation": false,
+      "is_legionalla_protection_activated": "OFF",
+      "module_configuration_v_r71": 3,
+      "smart_photovoltaic_buffer_offset": 10.0,
+      "system_scheme": 8,
+      "temporary_allow_backup_heater": "DISABLED"
+    },
+    "ventilation": [],
+    "zones": [
+      {
+        "associated_circuit_index": 0,
+        "index": 0,
+        "is_active": true,
+        "is_cooling_allowed": false,
+        "zone_binding": "CENTRAL_CONTROL"
+      }
+    ]
+  },
+  "current_system": {
+    "system_type": "HEATPUMP",
+    "has_emf_capable_devices": true,
+    "primary_heat_generator": {
+      "device_uuid": "00000000-0000-0000-0000-000000000002",
+      "ebus_id": "HMU03",
+      "spn": 351,
+      "bus_coupler_address": 0,
+      "article_number": "0010021118",
+      "emf_valid": true,
+      "device_serial_number": "00000000000000000000A0",
+      "device_type": "HEATPUMP",
+      "first_data": "2026-04-16T10:29:40.082Z",
+      "last_data": "2026-05-09T16:44:55.889Z",
+      "data": [
+        {
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:29:40.295Z",
+          "to": "2026-05-09T16:44:54.309Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "HEATING",
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:29:40.082Z",
+          "to": "2026-05-09T16:44:54.092Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "value_type": "EARNED_ENVIRONMENT_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:29:40.938Z",
+          "to": "2026-05-09T16:44:55.013Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "HEATING",
+          "value_type": "EARNED_ENVIRONMENT_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:29:40.721Z",
+          "to": "2026-05-09T16:44:54.798Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "from": "2026-04-16T10:29:41.628Z",
+          "to": "2026-05-09T16:44:55.673Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "HEATING",
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "from": "2026-04-16T10:29:41.369Z",
+          "to": "2026-05-09T16:44:55.459Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        }
+      ],
+      "product_name": "aroTHERM plus",
+      "diagnostic_trouble_codes": null
+    },
+    "secondary_heat_generators": [],
+    "electric_backup_heater": {
+      "device_uuid": "00000000-0000-0000-0000-000000000003",
+      "ebus_id": "VWZ02",
+      "spn": 351,
+      "bus_coupler_address": 0,
+      "article_number": "0010022066",
+      "emf_valid": true,
+      "device_serial_number": "00000000000000000000A0",
+      "device_type": "ELECTRIC_AUXILIARY_HEATER",
+      "first_data": "2026-04-16T10:30:31.613Z",
+      "last_data": "2026-05-09T16:29:01.883Z",
+      "data": [
+        {
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:30:31.829Z",
+          "to": "2026-05-09T16:29:01.449Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "HEATING",
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "from": "2026-04-16T10:30:31.613Z",
+          "to": "2026-05-09T16:29:01.195Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "from": "2026-04-16T10:30:32.265Z",
+          "to": "2026-05-09T16:29:01.883Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        },
+        {
+          "operation_mode": "HEATING",
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "from": "2026-04-16T10:30:32.042Z",
+          "to": "2026-05-09T16:29:01.667Z",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        }
+      ],
+      "product_name": "uniTOWER plus",
+      "diagnostic_trouble_codes": null
+    },
+    "solar_station": null,
+    "ventilation": null,
+    "gateway": null
+  },
+  "zones": [
+    {
+      "__type__": "Zone",
+      "system_id": "00000000-0000-0000-0000-000000000001",
+      "general": {
+        "__type__": "ZoneGeneral",
+        "name": "Zone 1",
+        "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+        "holiday_start_date_time": "datetime.datetime(2025, 4, 11, 7, 54, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+        "holiday_end_date_time": "datetime.datetime(2025, 4, 18, 7, 54, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+        "extra_fields": {
+          "holiday_setpoint": 15.0
+        }
+      },
+      "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+      "control_identifier": "tli",
+      "index": 0,
+      "zone_binding": "CENTRAL_CONTROL",
+      "heating": {
+        "__type__": "ZoneHeating",
+        "control_identifier": "tli",
+        "operation_mode_heating": "MANUAL",
+        "set_back_temperature": 15.0,
+        "time_program_heating": {
+          "__type__": "ZoneTimeProgram",
+          "monday": [
+            "<...truncated at depth 6>"
+          ],
+          "tuesday": [
+            "<...truncated at depth 6>"
+          ],
+          "wednesday": [
+            "<...truncated at depth 6>"
+          ],
+          "thursday": [
+            "<...truncated at depth 6>"
+          ],
+          "friday": [
+            "<...truncated at depth 6>"
+          ],
+          "saturday": [
+            "<...truncated at depth 6>"
+          ],
+          "sunday": [
+            "<...truncated at depth 6>"
+          ],
+          "meta_info": {
+            "max_slots_per_day": "<...truncated at depth 6>",
+            "min_slots_per_day": "<...truncated at depth 6>",
+            "setpoint_required_per_slot": "<...truncated at depth 6>"
+          },
+          "extra_fields": {}
+        },
+        "manual_mode_setpoint_heating": 21.5,
+        "day_temperature_heating": null,
+        "extra_fields": {}
+      },
+      "current_special_function": "NONE",
+      "is_active": true,
+      "heating_state": null,
+      "is_cooling_allowed": false,
+      "is_manual_cooling_active": null,
+      "cooling": null,
+      "current_room_temperature": 22.85,
+      "desired_room_temperature_setpoint_heating": 0.0,
+      "desired_room_temperature_setpoint_cooling": null,
+      "desired_room_temperature_setpoint": 0.0,
+      "current_room_humidity": 52.0,
+      "associated_circuit": {
+        "__type__": "Circuit",
+        "system_id": "00000000-0000-0000-0000-000000000001",
+        "index": 0,
+        "circuit_state": "STANDBY",
+        "mixer_circuit_type_external": "HEATING",
+        "set_back_mode_enabled": false,
+        "zones": [],
+        "is_cooling_allowed": null,
+        "current_circuit_flow_temperature": 29.5,
+        "heating_curve": 0.3,
+        "heating_flow_temperature_minimum_setpoint": 15.0,
+        "heating_flow_temperature_maximum_setpoint": 45.0,
+        "heat_demand_limited_by_outside_temperature": 13.0,
+        "min_flow_temperature_setpoint": null,
+        "calculated_energy_manager_state": "HEATING_STANDBY",
+        "extra_fields": {
+          "heating_circuit_flow_setpoint": 0.0,
+          "heating_circuit_type": "DIRECT_HEATING_CIRCUIT",
+          "heating_circuit_flow_setpoint_excess_offset": 0.0,
+          "epsilon": 2.0,
+          "room_temperature_control_mode": "THERMOSTAT_FUNCTION",
+          "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+        }
+      },
+      "associated_circuit_index": 0,
+      "quick_veto_start_date_time": "datetime.datetime(1970, 1, 1, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "quick_veto_end_date_time": "datetime.datetime(1970, 1, 1, 1, 0, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "extra_fields": {}
+    }
+  ],
+  "circuits": [
+    {
+      "__type__": "Circuit",
+      "system_id": "00000000-0000-0000-0000-000000000001",
+      "index": 0,
+      "circuit_state": "STANDBY",
+      "mixer_circuit_type_external": "HEATING",
+      "set_back_mode_enabled": false,
+      "zones": [],
+      "is_cooling_allowed": null,
+      "current_circuit_flow_temperature": 29.5,
+      "heating_curve": 0.3,
+      "heating_flow_temperature_minimum_setpoint": 15.0,
+      "heating_flow_temperature_maximum_setpoint": 45.0,
+      "heat_demand_limited_by_outside_temperature": 13.0,
+      "min_flow_temperature_setpoint": null,
+      "calculated_energy_manager_state": "HEATING_STANDBY",
+      "extra_fields": {
+        "heating_circuit_flow_setpoint": 0.0,
+        "heating_circuit_type": "DIRECT_HEATING_CIRCUIT",
+        "heating_circuit_flow_setpoint_excess_offset": 0.0,
+        "epsilon": 2.0,
+        "room_temperature_control_mode": "THERMOSTAT_FUNCTION",
+        "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')"
+      }
+    }
+  ],
+  "domestic_hot_water": [
+    {
+      "__type__": "DomesticHotWater",
+      "system_id": "00000000-0000-0000-0000-000000000001",
+      "index": 255,
+      "control_identifier": "tli",
+      "current_special_function": "REGULAR",
+      "max_setpoint": 70.0,
+      "min_setpoint": 35.0,
+      "operation_mode_dhw": "MANUAL",
+      "time_program_dhw": {
+        "__type__": "DHWTimeProgram",
+        "monday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "tuesday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "wednesday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "thursday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "friday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "saturday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "sunday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "meta_info": {
+          "max_slots_per_day": 3,
+          "min_slots_per_day": 0,
+          "setpoint_required_per_slot": false
+        },
+        "extra_fields": {}
+      },
+      "time_program_circulation_pump": {
+        "__type__": "DHWTimeProgram",
+        "monday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "tuesday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "wednesday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "thursday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "friday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "saturday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "sunday": [
+          {
+            "__type__": "DHWTimeProgramDay",
+            "index": "<...truncated at depth 6>",
+            "weekday_name": "<...truncated at depth 6>",
+            "start_time": "<...truncated at depth 6>",
+            "end_time": "<...truncated at depth 6>",
+            "extra_fields": "<...truncated at depth 6>"
+          }
+        ],
+        "meta_info": {
+          "max_slots_per_day": 3,
+          "min_slots_per_day": 0,
+          "setpoint_required_per_slot": false
+        },
+        "extra_fields": {}
+      },
+      "current_dhw_temperature": 55.0,
+      "tapping_setpoint": 55.0,
+      "extra_fields": {
+        "holiday_start_date_time": "2025-04-11T05:54:00Z",
+        "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+        "holiday_end_date_time": "2025-04-18T05:54:00Z"
+      }
+    }
+  ],
+  "ventilation": [],
+  "devices": [
+    {
+      "__type__": "Device",
+      "system_id": "00000000-0000-0000-0000-000000000001",
+      "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+      "device_uuid": "00000000-0000-0000-0000-000000000002",
+      "ebus_id": "HMU03",
+      "article_number": "0010021118",
+      "device_serial_number": "00000000000000000000A0",
+      "type": "primary_heat_generator",
+      "device_type": "HEATPUMP",
+      "first_data": "datetime.datetime(2026, 4, 16, 12, 29, 40, 82000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "last_data": "datetime.datetime(2026, 5, 9, 18, 44, 55, 889000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "brand": "vaillant",
+      "name": null,
+      "product_name": "aroTHERM plus",
+      "spn": 351,
+      "bus_coupler_address": 0,
+      "emf_valid": true,
+      "operational_data": {},
+      "data": [
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 40, 295000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 54, 309000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "HEATING",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 40, 82000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 54, 92000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 40, 938000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 55, 13000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "EARNED_ENVIRONMENT_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "HEATING",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 40, 721000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 54, 798000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "EARNED_ENVIRONMENT_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 41, 628000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 55, 673000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "HEATING",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 29, 41, 369000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 44, 55, 459000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        }
+      ],
+      "properties": [],
+      "mpc": null,
+      "rts_statistics": null,
+      "diagnostic_trouble_codes": null,
+      "extra_fields": {}
+    },
+    {
+      "__type__": "Device",
+      "system_id": "00000000-0000-0000-0000-000000000001",
+      "timezone": "zoneinfo.ZoneInfo(key='Europe/Berlin')",
+      "device_uuid": "00000000-0000-0000-0000-000000000003",
+      "ebus_id": "VWZ02",
+      "article_number": "0010022066",
+      "device_serial_number": "00000000000000000000A0",
+      "type": "electric_backup_heater",
+      "device_type": "ELECTRIC_AUXILIARY_HEATER",
+      "first_data": "datetime.datetime(2026, 4, 16, 12, 30, 31, 613000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "last_data": "datetime.datetime(2026, 5, 9, 18, 29, 1, 883000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "brand": "vaillant",
+      "name": null,
+      "product_name": "uniTOWER plus",
+      "spn": 351,
+      "bus_coupler_address": 0,
+      "emf_valid": true,
+      "operational_data": {},
+      "data": [
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 30, 31, 829000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 29, 1, 449000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "HEATING",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 30, 31, 613000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 29, 1, 195000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "CONSUMED_ELECTRICAL_ENERGY",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "DOMESTIC_HOT_WATER",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 30, 32, 265000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 29, 1, 883000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        },
+        {
+          "__type__": "DeviceData",
+          "operation_mode": "HEATING",
+          "skip_data_update": false,
+          "device": null,
+          "data_from": "datetime.datetime(2026, 4, 16, 12, 30, 32, 42000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "data_to": "datetime.datetime(2026, 5, 9, 18, 29, 1, 667000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+          "start_date": null,
+          "end_date": null,
+          "resolution": null,
+          "energy_type": null,
+          "value_type": "HEAT_GENERATED",
+          "calculated": false,
+          "total_consumption": null,
+          "data": [],
+          "extra_fields": {
+            "timezone": "<...truncated at depth 6>"
+          }
+        }
+      ],
+      "properties": [],
+      "mpc": null,
+      "rts_statistics": null,
+      "diagnostic_trouble_codes": null,
+      "extra_fields": {}
+    }
+  ],
+  "mpc": null,
+  "rts": null,
+  "energy_management": null,
+  "eebus": null,
+  "ambisense_capability": false,
+  "ambisense_rooms": [],
+  "extra_fields": {
+    "adaptive_heating_curve": false,
+    "alternative_point": -21.0,
+    "continuous_heating_room_setpoint": 20.0,
+    "continuous_heating_start_setpoint": -26.0,
+    "dhw_bivalence_point": -7.0,
+    "dhw_flow_setpoint_offset": 10.0,
+    "dhw_hysteresis": 10.0,
+    "dhw_maximum_loading_time": 90,
+    "dhw_maximum_temperature": 80.0,
+    "heating_circuit_bivalence_point": -5.0,
+    "hybrid_control_strategy": "BIVALENCE_POINT",
+    "manual_cooling_end_date": "2018-12-31T23:00:00Z",
+    "manual_cooling_start_date": "2018-12-31T23:00:00Z",
+    "max_flow_setpoint_hp_error": 25.0,
+    "maximum_preheating_time": 0,
+    "paralell_tank_loading_allowed": false,
+    "energy_manager_state": "STANDBY",
+    "outdoor_temperature": 16.414062,
+    "outdoor_temperature_average24h": 12.9453125,
+    "system_off": false,
+    "system_water_pressure": 1.7,
+    "backup_heater_allowed_for": "DHW_AND_HEATING",
+    "backup_heater_type": "CONDENSING",
+    "controller_type": "VRC720",
+    "dhw_hysteresis_maximum": 20.0,
+    "dhw_hysteresis_minimum": 1.0,
+    "energy_provide_power_cut_behavior": "DISABLE_HEATPUMP_AND_BACKUP_HEATER",
+    "external_energy_management_activation": false,
+    "is_legionalla_protection_activated": "OFF",
+    "module_configuration_v_r71": 3,
+    "smart_photovoltaic_buffer_offset": 10.0,
+    "system_scheme": 8,
+    "temporary_allow_backup_heater": "DISABLED"
+  }
+}
