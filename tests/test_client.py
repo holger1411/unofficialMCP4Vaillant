@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import typing
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -182,3 +183,68 @@ async def test_rate_limit_raises_dedicated_error(cfg, monkeypatch):
     with pytest.raises(VaillantRateLimitError) as ei:
         await client.with_retry(rate_limited, max_attempts=2)
     assert ei.value.retry_after_seconds == 7
+
+
+class FakeApiMulti:
+    def __init__(self, systems):
+        self._systems = systems
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *exc):
+        pass
+
+    def get_systems(self):
+        async def _gen():
+            for s in self._systems:
+                yield s
+        return _gen()
+
+
+@pytest.mark.asyncio
+async def test_resolves_to_explicit_id(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A"), SimpleNamespace(id="B")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake)
+    sys = await client.resolve_system(system_id="B")
+    assert sys.id == "B"
+
+
+@pytest.mark.asyncio
+async def test_falls_back_to_default_env_id(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    monkeypatch.setenv("VAILLANT_DEFAULT_SYSTEM_ID", "B")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A"), SimpleNamespace(id="B")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake)
+    sys = await client.resolve_system()
+    assert sys.id == "B"
+
+
+@pytest.mark.asyncio
+async def test_falls_back_to_first_system(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A"), SimpleNamespace(id="B")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake)
+    sys = await client.resolve_system()
+    assert sys.id == "A"
+
+
+@pytest.mark.asyncio
+async def test_unknown_id_raises_with_available_list(monkeypatch):
+    from vaillant_mcp_server.utils.errors import VaillantNotFoundError
+
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A"), SimpleNamespace(id="B")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake)
+    with pytest.raises(VaillantNotFoundError) as ei:
+        await client.resolve_system(system_id="ZZZ")
+    assert "available_systems" in ei.value.payload

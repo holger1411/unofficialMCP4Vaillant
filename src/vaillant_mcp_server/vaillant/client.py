@@ -62,6 +62,11 @@ def _is_transient(exc: BaseException) -> bool:
     return False
 
 
+def _system_label(system: Any) -> str | None:
+    home = getattr(system, "home", None)
+    return getattr(home, "home_name", None) if home is not None else None
+
+
 class _ApiFactory(Protocol):
     def __call__(self, username: str, password: str, brand: str, country: str) -> Any: ...
 
@@ -185,6 +190,40 @@ class VaillantClient:
         if isinstance(last_exc, VaillantApiError):
             raise last_exc
         raise VaillantConnectionError(f"call failed after {max_attempts} attempts: {last_exc}") from last_exc
+
+    async def list_systems(self) -> list[Any]:
+        """Materialize all systems from the API as a list (myPyllant returns an async iterator)."""
+        api = await self._ensure_logged_in()
+        systems: list[Any] = []
+        async for s in api.get_systems():
+            systems.append(s)
+        return systems
+
+    async def resolve_system(self, system_id: str | None = None) -> Any:
+        """Pick the requested system, the env-default, or the first.
+
+        Raises VaillantNotFoundError when an explicit `system_id` is unknown.
+        """
+        from ..utils.errors import VaillantNotFoundError  # local to avoid cycles
+
+        systems = await self.list_systems()
+        if not systems:
+            raise VaillantNotFoundError("no systems found on this account", available={"available_systems": []})
+
+        target = system_id or self._config.default_system_id
+        if target:
+            for s in systems:
+                if getattr(s, "id", None) == target:
+                    return s
+            raise VaillantNotFoundError(
+                f"system_id {target!r} not found",
+                available={
+                    "available_systems": [
+                        {"id": getattr(s, "id", None), "name": _system_label(s)} for s in systems
+                    ]
+                },
+            )
+        return systems[0]
 
     async def close(self) -> None:
         if self._api is None:
