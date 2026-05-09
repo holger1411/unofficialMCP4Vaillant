@@ -13,7 +13,7 @@
     ],
     "dhw": [
       {
-        "current_dhw_temperature": 55.0,
+        "current_dhw_temperature": 56.0,
         "current_special_function": "REGULAR",
         "index": 255
       }
@@ -122,7 +122,7 @@
             "<...truncated at depth 6>"
           ]
         },
-        "current_dhw_temperature": 55.0,
+        "current_dhw_temperature": 56.0,
         "current_special_function": "REGULAR",
         "max_setpoint": 70.0,
         "min_setpoint": 35.0
