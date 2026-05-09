@@ -16,6 +16,7 @@ import os
 import sys
 from pathlib import Path
 
+
 # Tiny .env loader (no extra dep)
 def load_env(path: Path) -> None:
     if not path.exists():
@@ -51,7 +52,7 @@ def safe_dump(obj, depth: int = 0, max_depth: int = 4):
                 continue
             try:
                 out[k] = safe_dump(v, depth + 1, max_depth)
-            except Exception as exc:  # noqa: BLE001
+            except Exception as exc:
                 out[k] = f"<unserializable: {exc}>"
         return out
     return repr(obj)
