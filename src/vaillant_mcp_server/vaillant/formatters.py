@@ -67,6 +67,176 @@ def _zip_by_index(states: list[Any], configs: list[Any]) -> list[tuple[Any, Any]
     return pairs
 
 
+COP_DENOMINATOR_FLOOR = 0.05  # kWh; below this we suppress the ratio
+
+
+def _iso(value: Any) -> str | None:
+    if value is None:
+        return None
+    if hasattr(value, "isoformat"):
+        return str(value.isoformat())
+    return str(value)
+
+
+def format_devices(system: Any) -> dict[str, Any]:
+    home = _attr(system, "home")
+    address = _attr(home, "address")
+    firmware = _attr(home, "firmware")
+    extra = _attr(home, "extra_fields")
+
+    raw_devices: list[Any] = []
+    current_system = _attr(system, "current_system")
+    if current_system is not None:
+        for key in ("primary_heat_generator", "electric_backup_heater", "solar_station", "ventilation", "gateway"):
+            d = _attr(current_system, key)
+            if d is not None:
+                raw_devices.append(d)
+        for s in (_attr(current_system, "secondary_heat_generators") or []):
+            raw_devices.append(s)
+
+    devices = [
+        {
+            "device_uuid": _attr(d, "device_uuid"),
+            "device_type": _attr(d, "device_type"),
+            "product_name": _attr(d, "product_name"),
+            "serial": _attr(d, "device_serial_number"),
+            "article_number": _attr(d, "article_number"),
+            "ebus_id": _attr(d, "ebus_id"),
+            "first_data_iso": _iso(_attr(d, "first_data")),
+            "last_data_iso": _iso(_attr(d, "last_data")),
+        }
+        for d in raw_devices
+    ]
+
+    return {
+        "home_name": _attr(home, "home_name"),
+        "controller_model": _attr(home, "nomenclature"),
+        "firmware_version": _attr(firmware, "version") or _attr(home, "firmware_version"),
+        "online_state": _attr(extra, "online_state"),
+        "country_code": _attr(home, "country_code"),
+        "address": {
+            "street": _attr(address, "street"),
+            "city": _attr(address, "city"),
+            "postal_code": _attr(address, "postal_code"),
+            "country_code": _attr(address, "country_code"),
+        },
+        "devices": devices,
+    }
+
+
+def format_diagnostics(system: Any) -> dict[str, Any]:
+    config = _attr(system, "configuration")
+    sys_config = _attr(config, "system")
+    circuits_config = _attr(config, "circuits") or []
+    properties = _attr(system, "properties")
+    sys_properties = _attr(properties, "system")
+
+    first_circuit = circuits_config[0] if circuits_config else None
+    engineering: dict[str, Any] = {
+        "heating_curve": _attr(first_circuit, "heating_curve"),
+        "heating_flow_temperature_minimum_setpoint_c": _attr(
+            first_circuit, "heating_flow_temperature_minimum_setpoint"
+        ),
+        "heating_flow_temperature_maximum_setpoint_c": _attr(
+            first_circuit, "heating_flow_temperature_maximum_setpoint"
+        ),
+        "dhw_bivalence_point_c": _attr(sys_config, "dhw_bivalence_point"),
+        "heating_circuit_bivalence_point_c": _attr(sys_config, "heating_circuit_bivalence_point"),
+        "hybrid_control_strategy": _attr(sys_config, "hybrid_control_strategy"),
+        "controller_type": _attr(sys_properties, "controller_type"),
+        "system_scheme": _attr(sys_properties, "system_scheme"),
+    }
+
+    current_system = _attr(system, "current_system")
+    dtcs: list[dict[str, Any]] = []
+    if current_system is not None:
+        for key in ("primary_heat_generator", "electric_backup_heater"):
+            d = _attr(current_system, key)
+            if d is None:
+                continue
+            codes = _attr(d, "diagnostic_trouble_codes")
+            dtcs.append(
+                {
+                    "device_uuid": _attr(d, "device_uuid"),
+                    "product_name": _attr(d, "product_name"),
+                    "codes": codes or [],
+                }
+            )
+
+    zones_config = _attr(config, "zones") or []
+    holiday: dict[str, Any] | None = None
+    if zones_config:
+        general = _attr(zones_config[0], "general")
+        start = _iso(_attr(general, "holiday_start_date_time"))
+        end = _iso(_attr(general, "holiday_end_date_time"))
+        if start and end and start != end:
+            holiday = {"start_iso": start, "end_iso": end, "setpoint_c": _attr(general, "holiday_setpoint")}
+
+    volatile: dict[str, Any] = {
+        "diagnostic_trouble_codes": dtcs,
+        "holiday": holiday,
+        "system_off": _attr(_attr(_attr(system, "state"), "system"), "system_off"),
+    }
+
+    return {"engineering_config": engineering, "volatile_state": volatile}
+
+
+def format_energy_report(
+    samples: list[dict[str, Any]],
+    *,
+    time_range: str,
+    start_iso: str,
+    end_iso: str,
+) -> dict[str, Any]:
+    """Aggregate per-device per-operation_mode energy data and derive COP estimate."""
+    per_device: list[dict[str, Any]] = []
+    totals: dict[str, float] = {
+        "consumed_electrical_energy_kwh": 0.0,
+        "earned_environment_energy_kwh": 0.0,
+        "heat_generated_kwh": 0.0,
+    }
+    for s in samples:
+        consumed = float(s.get("consumed_electrical_energy_kwh") or 0.0)
+        earned = float(s.get("earned_environment_energy_kwh") or 0.0)
+        generated = float(s.get("heat_generated_kwh") or 0.0)
+        cop, quality = _cop_estimate(consumed=consumed, generated=generated)
+        per_device.append(
+            {
+                "device_uuid": s["device_uuid"],
+                "product_name": s.get("product_name"),
+                "operation_mode": s["operation_mode"],
+                "consumed_electrical_energy_kwh": consumed,
+                "earned_environment_energy_kwh": earned,
+                "heat_generated_kwh": generated,
+                "cop_estimate": cop,
+                "cop_estimate_quality": quality,
+            }
+        )
+        totals["consumed_electrical_energy_kwh"] += consumed
+        totals["earned_environment_energy_kwh"] += earned
+        totals["heat_generated_kwh"] += generated
+
+    return {
+        "time_range": time_range,
+        "start_iso": start_iso,
+        "end_iso": end_iso,
+        "per_device": per_device,
+        "totals": totals,
+        "note": (
+            "cop_estimate is heat_generated / consumed_electrical over the requested window. "
+            "It is an approximation, not a measured COP."
+        ),
+    }
+
+
+def _cop_estimate(*, consumed: float, generated: float) -> tuple[float | None, str]:
+    if consumed < COP_DENOMINATOR_FLOOR:
+        return None, "denominator_near_zero"
+    if generated <= 0.0:
+        return None, "low_data"
+    return round(generated / consumed, 3), "ok"
+
+
 def format_status(system: Any) -> dict[str, Any]:
     state = _attr(system, "state")
     config = _attr(system, "configuration")
