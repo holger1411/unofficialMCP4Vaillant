@@ -18,7 +18,7 @@ pytestmark = pytest.mark.integration
 def _load_env() -> None:
     env_path = Path(__file__).resolve().parents[1] / ".env"
     if not env_path.exists():
-        pytest.skip(".env not present, skipping live integration tests")
+        pytest.skip(".env not present, skipping live integration tests", allow_module_level=True)
     for line in env_path.read_text().splitlines():
         line = line.strip()
         if not line or line.startswith("#") or "=" not in line:

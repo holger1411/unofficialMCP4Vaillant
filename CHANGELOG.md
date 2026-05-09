@@ -12,6 +12,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   myPyllant's `get_systems()` is a single call — partial failure mostly applies
   to the future write-tools and to `get_data_by_device` aggregation, where
   Task 17 already isolates per-device failures.
+- `VaillantClient.run_with_reauth` exists but is not yet called from the tool
+  dispatch paths in `server.py`; an auth error mid-call will surface as
+  `VaillantAuthError` instead of triggering a transparent re-login retry.
+  Workaround: restart the server. To be wired in v0.2.
 
 ## [0.1.0] - 2026-05-09
 

@@ -7,7 +7,7 @@ Thanks for taking the time to contribute.
 ```bash
 git clone https://github.com/holger1411/vaillantMCP.git
 cd vaillantMCP
-python3.12 -m venv .venv          # any of 3.10–3.13 works
+python3.12 -m venv .venv          # any of 3.10–3.13 works (myPyllant does not yet support 3.14)
 source .venv/bin/activate
 pip install -e '.[dev]' || pip install -r requirements-dev.txt
 ```
