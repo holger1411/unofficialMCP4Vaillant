@@ -1,0 +1,38 @@
+{
+  "name": "vaillant-mcp-server",
+  "version": "0.1.0",
+  "description": "Read-only MCP server for MyVaillant heat pumps. Wraps signalkraft/myPyllant.",
+  "license": "MIT",
+  "homepage": "https://github.com/holger1411/vaillantMCP",
+  "keywords": ["mcp", "vaillant", "heatpump", "home-automation", "claude"],
+  "mcp": {
+    "tools": [
+      {
+        "name": "vaillant_get_status",
+        "description": "Current snapshot: temperatures, water pressure, modes, per-zone and DHW state."
+      },
+      {
+        "name": "vaillant_get_devices",
+        "description": "Static hardware inventory: controller, firmware, all heat generators."
+      },
+      {
+        "name": "vaillant_get_energy_report",
+        "description": "Energy consumption and generation per device for a time range. Derives COP estimate."
+      },
+      {
+        "name": "vaillant_get_diagnostics",
+        "description": "Diagnostic trouble codes and engineering config (heating curve, bivalence)."
+      }
+    ]
+  },
+  "configuration": {
+    "VAILLANT_USERNAME": {"type": "string", "required": true, "sensitive": true, "description": "MyVaillant account email"},
+    "VAILLANT_PASSWORD": {"type": "string", "required": true, "sensitive": true, "description": "MyVaillant account password"},
+    "VAILLANT_BRAND": {"type": "string", "default": "vaillant", "enum": ["vaillant", "sdbg", "bulex", "glow-worm"]},
+    "VAILLANT_COUNTRY": {"type": "string", "default": "germany", "description": "Country slug; see myPyllant.const.COUNTRIES for valid values per brand"},
+    "VAILLANT_DEFAULT_SYSTEM_ID": {"type": "string", "required": false, "description": "Override which system is used when more than one is available"},
+    "VAILLANT_CACHE_ENABLED": {"type": "boolean", "default": true},
+    "VAILLANT_LOG_LEVEL": {"type": "string", "default": "INFO", "enum": ["DEBUG", "INFO", "WARNING", "ERROR"]}
+  },
+  "entry_point": {"type": "python_module", "module": "vaillant_mcp_server.__main__", "function": "main"}
+}

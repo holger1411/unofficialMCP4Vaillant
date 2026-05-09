@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "vaillant-mcp-server": {
+      "command": "/absolute/path/to/vaillantMCP/.venv/bin/python",
+      "args": ["-m", "vaillant_mcp_server"],
+      "env": {
+        "VAILLANT_USERNAME": "your-email@example.com",
+        "VAILLANT_PASSWORD": "your-password",
+        "VAILLANT_BRAND": "vaillant",
+        "VAILLANT_COUNTRY": "germany",
+        "VAILLANT_LOG_LEVEL": "INFO"
+      }
+    }
+  }
+}
