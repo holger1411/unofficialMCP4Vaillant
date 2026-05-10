@@ -103,7 +103,7 @@ async def _run() -> None:
     cache = CacheManager(enabled=cfg.cache_enabled)
     tools = VaillantTools(client=client, cache=cache, cfg=cfg)
 
-    server: Server = Server("vaillant-mcp-server")
+    server: Server = Server("unofficial-mcp4vaillant")
 
     @server.list_tools()  # type: ignore[no-untyped-call,untyped-decorator]
     async def list_tools() -> list[Tool]:

@@ -1,9 +1,13 @@
-# vaillantMCP
+# unofficialMCP4Vaillant
 
-An MCP (Model Context Protocol) server that exposes a Vaillant heat pump's data
-to AI assistants like Claude. Query outdoor and room temperatures, hot water
-status, energy consumption, COP estimates, schedules, and diagnostics through
-natural conversation.
+An **unofficial** MCP (Model Context Protocol) server that exposes a Vaillant
+heat pump's data to AI assistants like Claude. Query outdoor and room
+temperatures, hot water status, energy consumption, COP estimates, schedules,
+and diagnostics through natural conversation.
+
+**This project is not affiliated with, endorsed by, or sponsored by Vaillant
+Group.** "Vaillant" is a registered trademark of Vaillant Group; it is used
+here only to describe what the server connects to.
 
 > **Disclaimer:** This project uses an unofficial, reverse-engineered API via
 > [`myPyllant`](https://github.com/signalkraft/mypyllant) and is **not affiliated
@@ -32,8 +36,8 @@ Write/control operations are explicitly out of scope for v1.
 ## Installation
 
 ```bash
-git clone https://github.com/holger1411/vaillantMCP.git
-cd vaillantMCP
+git clone https://github.com/holger1411/unofficialMCP4Vaillant.git
+cd unofficialMCP4Vaillant
 python3.12 -m venv .venv
 source .venv/bin/activate
 pip install -e .
@@ -65,8 +69,8 @@ Add to your `claude_desktop_config.json` (see
 ```json
 {
   "mcpServers": {
-    "vaillant-mcp-server": {
-      "command": "/absolute/path/to/vaillantMCP/.venv/bin/python",
+    "unofficial-mcp4vaillant": {
+      "command": "/absolute/path/to/unofficialMCP4Vaillant/.venv/bin/python",
       "args": ["-m", "vaillant_mcp_server"],
       "env": {
         "VAILLANT_USERNAME": "your-email@example.com",

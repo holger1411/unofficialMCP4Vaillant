@@ -1,9 +1,9 @@
 {
-  "name": "vaillant-mcp-server",
-  "version": "0.1.0",
-  "description": "Read-only MCP server for MyVaillant heat pumps. Wraps signalkraft/myPyllant.",
+  "name": "unofficial-mcp4vaillant",
+  "version": "0.1.1",
+  "description": "Unofficial read-only MCP server for MyVaillant heat pumps. Wraps signalkraft/myPyllant. Not affiliated with Vaillant Group.",
   "license": "MIT",
-  "homepage": "https://github.com/holger1411/vaillantMCP",
+  "homepage": "https://github.com/holger1411/unofficialMCP4Vaillant",
   "keywords": ["mcp", "vaillant", "heatpump", "home-automation", "claude"],
   "mcp": {
     "tools": [

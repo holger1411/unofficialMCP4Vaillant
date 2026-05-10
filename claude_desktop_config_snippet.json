@@ -1,7 +1,7 @@
 {
   "mcpServers": {
-    "vaillant-mcp-server": {
-      "command": "/absolute/path/to/vaillantMCP/.venv/bin/python",
+    "unofficial-mcp4vaillant": {
+      "command": "/absolute/path/to/unofficialMCP4Vaillant/.venv/bin/python",
       "args": ["-m", "vaillant_mcp_server"],
       "env": {
         "VAILLANT_USERNAME": "your-email@example.com",

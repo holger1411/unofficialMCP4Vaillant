@@ -3,9 +3,9 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "vaillant-mcp-server"
+name = "unofficial-mcp4vaillant"
 version = "0.1.0"
-description = "MCP server for MyVaillant heat pumps (read-only). Wraps signalkraft/myPyllant."
+description = "Unofficial MCP server for MyVaillant heat pumps (read-only). Wraps signalkraft/myPyllant. Not affiliated with Vaillant Group."
 readme = "README.md"
 requires-python = ">=3.10,<3.14"
 license = { text = "MIT" }
@@ -37,11 +37,11 @@ dev = [
 ]
 
 [project.scripts]
-vaillant-mcp-server = "vaillant_mcp_server.__main__:main"
+unofficial-mcp4vaillant = "vaillant_mcp_server.__main__:main"
 
 [project.urls]
-Homepage = "https://github.com/holger1411/vaillantMCP"
-Issues = "https://github.com/holger1411/vaillantMCP/issues"
+Homepage = "https://github.com/holger1411/unofficialMCP4Vaillant"
+Issues = "https://github.com/holger1411/unofficialMCP4Vaillant/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
