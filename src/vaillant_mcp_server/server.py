@@ -166,7 +166,16 @@ async def _collect_energy_samples(
             bkey: tuple[str, str]
             for b in data_results:
                 op = getattr(b, "operation_mode", None) or "UNKNOWN"
-                vt = getattr(b, "value_type", None) or "UNKNOWN"
+                # myPyllant exposes the API's ``energyType`` field as ``energy_type``;
+                # ``value_type`` is only populated on the *request-side* device.data
+                # entries (and on synthetic test fixtures), not on the response
+                # buckets returned from the live API. Fall back to value_type so
+                # existing test fixtures that use it keep working.
+                vt = (
+                    getattr(b, "energy_type", None)
+                    or getattr(b, "value_type", None)
+                    or "UNKNOWN"
+                )
                 bkey = (d_uuid or "?", op)
                 entry = buckets.setdefault(
                     bkey,
@@ -246,7 +255,14 @@ def _sum_bucket_to_kwh(b: Any) -> float:
             if v is None:
                 continue
             result += float(v)
+    # myPyllant returns energy in Wh on the EMF buckets endpoint (no ``unit``
+    # field on the response). Their own ``total_consumption_rounded`` helper
+    # divides by 1000 unconditionally for the same reason. Treat missing unit
+    # as Wh; only skip the conversion when the API explicitly says kWh/MWh.
     unit = (getattr(b, "unit", "") or "").lower()
-    if unit in ("wh", "watt-hour", "watt_hour"):
-        result /= 1000.0
-    return result
+    if unit in ("kwh", "kilowatt-hour", "kilowatt_hour"):
+        return result
+    if unit in ("mwh", "megawatt-hour", "megawatt_hour"):
+        return result * 1000.0
+    # Default + explicit Wh → divide by 1000.
+    return result / 1000.0

@@ -19,6 +19,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   walked `system.current_system` with `getattr`, but `current_system` is a
   plain dict — so attribute access always returned `None` and `per_device` was
   empty against the live API. A test now reproduces the live shape.
+- `vaillant_get_energy_report` now reads `DeviceData.energy_type` (the field
+  myPyllant maps the API's `energyType` to). The previous code read
+  `value_type`, which is only populated on the request-side seed entries — on
+  live response buckets it is `None`, so every bucket was bucketed as
+  `UNKNOWN` and all three energy fields stayed at 0.0.
+- `vaillant_get_energy_report` now treats missing `unit` as **Wh** (which is
+  what the EMF buckets endpoint actually returns) and converts to kWh.
+  Previously the converter only fired when `unit` was explicitly `wh`, which
+  the live API never sets, so values would have been off by 1000× had the
+  earlier bugs not also zeroed them out. Explicit `kwh`/`mwh` units are
+  honored.
 
 ### Known limitations
 - `get_status` returns `None` for missing/failed sub-fields rather than emitting
