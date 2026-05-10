@@ -137,17 +137,13 @@ async def _collect_energy_samples(
     end: datetime,
     device_uuid: str | None,
 ) -> list[dict[str, Any]]:
-    """Sum get_data_by_device buckets per (device, operation_mode), normalized to kWh."""
-    current_system = getattr(system, "current_system", None)
-    if current_system is None:
-        return []
+    """Sum get_data_by_device buckets per (device, operation_mode), normalized to kWh.
 
-    candidate_devices: list[Any] = []
-    for key in ("primary_heat_generator", "electric_backup_heater"):
-        d = getattr(current_system, key, None)
-        if d is not None:
-            candidate_devices.append(d)
-    candidate_devices.extend(getattr(current_system, "secondary_heat_generators", []) or [])
+    Iterates ``system.devices`` (a list of properly parsed ``Device`` objects)
+    rather than ``system.current_system`` (a raw dict where ``getattr`` does not
+    work for keys). Filters to heat-generator-class devices.
+    """
+    candidate_devices = _heat_generator_devices(system)
 
     # bucket: (device_uuid, operation_mode) -> totals dict
     buckets: dict[tuple[str, str], dict[str, Any]] = {}
@@ -192,6 +188,41 @@ async def _collect_energy_samples(
                     entry["heat_generated_kwh"] += value_kwh
 
     return list(buckets.values())
+
+
+_HEAT_GENERATOR_TYPES = {
+    "HEATPUMP",
+    "ELECTRIC_AUXILIARY_HEATER",
+    "BOILER",
+    "BACKUP_HEATER",
+    "SECONDARY_HEAT_GENERATOR",
+}
+
+
+def _heat_generator_devices(system: Any) -> list[Any]:
+    """Return parsed Device objects that produce heat or use electricity to do so.
+
+    Reads ``system.devices`` (a list of myPyllant Device dataclasses) and falls
+    back to digging through the ``current_system`` dict when ``devices`` is empty
+    or absent — useful for tests that build systems from JSON fixtures via
+    SimpleNamespace where the devices list isn't materialised.
+    """
+    devices = getattr(system, "devices", None) or []
+    candidates = [d for d in devices if getattr(d, "device_type", None) in _HEAT_GENERATOR_TYPES]
+    if candidates:
+        return candidates
+
+    # Fallback for fixture-shaped systems (SimpleNamespace from JSON dump).
+    current_system = getattr(system, "current_system", None)
+    if current_system is None:
+        return []
+    fallback: list[Any] = []
+    for key in ("primary_heat_generator", "electric_backup_heater"):
+        d = getattr(current_system, key, None)
+        if d is not None:
+            fallback.append(d)
+    fallback.extend(getattr(current_system, "secondary_heat_generators", []) or [])
+    return fallback
 
 
 def _sum_bucket_to_kwh(b: Any) -> float:

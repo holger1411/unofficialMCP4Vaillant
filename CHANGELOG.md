@@ -13,6 +13,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `/homes` + `system` + `currentSystem` round-trip instead of one per tool —
   cuts API load by roughly a factor of three. Cache is invalidated on re-auth.
 
+### Fixed
+- `vaillant_get_energy_report` now finds heat-generator devices via
+  `system.devices` (a list of properly parsed `Device` objects). Previously it
+  walked `system.current_system` with `getattr`, but `current_system` is a
+  plain dict — so attribute access always returned `None` and `per_device` was
+  empty against the live API. A test now reproduces the live shape.
+
 ### Known limitations
 - `get_status` returns `None` for missing/failed sub-fields rather than emitting
   a top-level `partial: true` marker (spec §10). Acceptable for v0.1.0 because
@@ -23,9 +30,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   dispatch paths in `server.py`; an auth error mid-call will surface as
   `VaillantAuthError` instead of triggering a transparent re-login retry.
   Workaround: restart the server. To be wired in v0.2.
-- `vaillant_get_energy_report` returns an empty `per_device` list against the
-  live API in some cases even though the formatter logic is verified by tests
-  with stub buckets. Root cause not yet isolated — needs live debugging session.
 
 ## [0.1.0] - 2026-05-09
 

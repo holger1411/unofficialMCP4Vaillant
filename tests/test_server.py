@@ -123,3 +123,52 @@ async def test_get_energy_report_aggregates_kwh(monkeypatch, system_fixture):
     assert out["totals"]["heat_generated_kwh"] == pytest.approx(350.0)
     heating = next(s for s in out["per_device"] if s["operation_mode"] == "HEATING")
     assert heating["cop_estimate"] == pytest.approx(3.5)
+
+
+@pytest.mark.asyncio
+async def test_get_energy_report_uses_system_devices_list(monkeypatch):
+    """Reproduces the live bug where current_system was a dict (no attr access)
+    but system.devices is a properly parsed Device list.
+    """
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+
+    heat_pump = SimpleNamespace(
+        device_uuid="hp-1",
+        device_type="HEATPUMP",
+        product_name="aroTHERM plus",
+    )
+    backup = SimpleNamespace(
+        device_uuid="bk-1",
+        device_type="ELECTRIC_AUXILIARY_HEATER",
+        product_name="uniTOWER plus",
+    )
+    # current_system is a plain dict to mimic the live shape — must not be used.
+    system = SimpleNamespace(
+        devices=[heat_pump, backup],
+        current_system={"primary_heat_generator": None},
+        timezone="Europe/Berlin",
+    )
+
+    buckets = [
+        SimpleNamespace(
+            operation_mode="HEATING",
+            value_type="CONSUMED_ELECTRICAL_ENERGY",
+            unit="kWh",
+            data=[SimpleNamespace(value=10.0)],
+        ),
+        SimpleNamespace(
+            operation_mode="HEATING",
+            value_type="HEAT_GENERATED",
+            unit="kWh",
+            data=[SimpleNamespace(value=35.0)],
+        ),
+    ]
+    client = StubClient(system, energy_buckets=buckets)
+    tools = VaillantTools(client=client, cache=CacheManager(enabled=False), cfg=cfg)
+    out = await tools.get_energy_report(time_range="today", device_uuid="hp-1")
+    assert out["per_device"], "per_device must not be empty when system.devices has heat-generators"
+    heating = out["per_device"][0]
+    assert heating["device_uuid"] == "hp-1"
+    assert heating["cop_estimate"] == pytest.approx(3.5)
