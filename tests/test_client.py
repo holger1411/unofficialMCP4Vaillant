@@ -188,6 +188,7 @@ async def test_rate_limit_raises_dedicated_error(cfg, monkeypatch):
 class FakeApiMulti:
     def __init__(self, systems):
         self._systems = systems
+        self.get_systems_calls = 0
 
     async def __aenter__(self):
         return self
@@ -196,6 +197,7 @@ class FakeApiMulti:
         pass
 
     def get_systems(self):
+        self.get_systems_calls += 1
         async def _gen():
             for s in self._systems:
                 yield s
@@ -248,3 +250,79 @@ async def test_unknown_id_raises_with_available_list(monkeypatch):
     with pytest.raises(VaillantNotFoundError) as ei:
         await client.resolve_system(system_id="ZZZ")
     assert "available_systems" in ei.value.payload
+
+
+@pytest.mark.asyncio
+async def test_systems_snapshot_is_cached_within_ttl(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake, systems_cache_ttl=60.0)
+
+    # Three calls in quick succession should hit the API exactly once.
+    await client.list_systems()
+    await client.resolve_system()
+    await client.resolve_system(system_id="A")
+    assert fake.get_systems_calls == 1
+
+
+@pytest.mark.asyncio
+async def test_systems_snapshot_refetches_after_ttl(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A")])
+
+    fake_clock = {"now": 1000.0}
+
+    def clock() -> float:
+        return fake_clock["now"]
+
+    client = VaillantClient(
+        cfg, api_factory=lambda *_a, **_kw: fake, systems_cache_ttl=30.0, clock=clock
+    )
+
+    await client.list_systems()
+    assert fake.get_systems_calls == 1
+
+    fake_clock["now"] += 31.0  # advance past TTL
+    await client.list_systems()
+    assert fake.get_systems_calls == 2
+
+
+@pytest.mark.asyncio
+async def test_systems_cache_can_be_disabled(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fake = FakeApiMulti([SimpleNamespace(id="A")])
+    client = VaillantClient(cfg, api_factory=lambda *_a, **_kw: fake, systems_cache_ttl=0.0)
+
+    await client.list_systems()
+    await client.list_systems()
+    assert fake.get_systems_calls == 2
+
+
+@pytest.mark.asyncio
+async def test_systems_cache_invalidated_on_reauth(monkeypatch):
+    monkeypatch.setenv("VAILLANT_USERNAME", "u@x")
+    monkeypatch.setenv("VAILLANT_PASSWORD", "pw")
+    cfg = ServerConfig.from_env()
+    fakes: list[FakeApiMulti] = []
+
+    def factory(*_a, **_kw) -> FakeApiMulti:
+        f = FakeApiMulti([SimpleNamespace(id="A")])
+        fakes.append(f)
+        return f
+
+    client = VaillantClient(cfg, api_factory=factory, systems_cache_ttl=60.0)
+
+    await client.list_systems()
+    assert fakes[0].get_systems_calls == 1
+
+    # Force a re-auth — cache should be cleared so next list_systems re-fetches.
+    await client._reauth(failed=client._api)
+    await client.list_systems()
+    assert len(fakes) == 2
+    assert fakes[1].get_systems_calls == 1

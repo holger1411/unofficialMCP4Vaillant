@@ -14,6 +14,7 @@ import asyncio
 import contextlib
 import logging
 import random
+import time
 from collections.abc import AsyncIterator, Awaitable, Callable
 from typing import Any, Protocol
 
@@ -92,11 +93,21 @@ class VaillantClient:
         self,
         config: ServerConfig,
         api_factory: _ApiFactory | None = None,
+        *,
+        systems_cache_ttl: float = 30.0,
+        clock: Callable[[], float] | None = None,
     ) -> None:
         self._config = config
         self._factory = api_factory or _default_api_factory
         self._api: Any = None
         self._lock = asyncio.Lock()
+        # Snapshot of get_systems() shared across tools so a multi-tool turn
+        # (status + devices + diagnostics) only fetches the system once.
+        # Set ttl=0 to disable.
+        self._systems_cache_ttl = systems_cache_ttl
+        self._systems_cache: list[Any] | None = None
+        self._systems_cache_expires_at: float = 0.0
+        self._clock = clock or time.monotonic
 
     async def _ensure_logged_in(self) -> Any:
         if self._api is not None:
@@ -140,6 +151,7 @@ class VaillantClient:
             if self._api is not failed:
                 # another coroutine already swapped
                 return
+            self._invalidate_systems_cache()
             try:
                 api = self._factory(
                     self._config.username,
@@ -192,12 +204,30 @@ class VaillantClient:
         raise VaillantConnectionError(f"call failed after {max_attempts} attempts: {last_exc}") from last_exc
 
     async def list_systems(self) -> list[Any]:
-        """Materialize all systems from the API as a list (myPyllant returns an async iterator)."""
+        """Materialize all systems from the API as a list, with a short TTL cache.
+
+        The cache shares one fetched snapshot across multiple tool calls in the
+        same conversation turn. Each tool call would otherwise re-fetch
+        ``/homes`` + system + ``currentSystem`` from the API (~4 HTTP requests).
+        """
+        if self._systems_cache_ttl > 0 and self._systems_cache is not None:
+            if self._systems_cache_expires_at > self._clock():
+                return self._systems_cache
+            self._systems_cache = None
+
         api = await self._ensure_logged_in()
         systems: list[Any] = []
         async for s in api.get_systems():
             systems.append(s)
+
+        if self._systems_cache_ttl > 0:
+            self._systems_cache = systems
+            self._systems_cache_expires_at = self._clock() + self._systems_cache_ttl
         return systems
+
+    def _invalidate_systems_cache(self) -> None:
+        self._systems_cache = None
+        self._systems_cache_expires_at = 0.0
 
     async def resolve_system(self, system_id: str | None = None) -> Any:
         """Pick the requested system, the env-default, or the first.
