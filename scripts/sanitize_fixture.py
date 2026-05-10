@@ -21,6 +21,11 @@ REPLACEMENTS = {
     "address_city": "Exampleton",
     "address_postal_code": "00000",
     "home_name": "Test Home",
+    # Generic install-date / last-data window so the fixture does not reveal
+    # when the user's real device first reported. Keep first_data < last_data
+    # by ~3 weeks so any code that diffs them sees a sensible window.
+    "first_data": "2024-01-01T00:00:00Z",
+    "last_data": "2024-01-21T00:00:00Z",
 }
 
 
@@ -71,6 +76,12 @@ def sanitize_address_and_name(node: object) -> None:
             node["address"]["postal_code"] = REPLACEMENTS["address_postal_code"]
         if "home_name" in node:
             node["home_name"] = REPLACEMENTS["home_name"]
+        # Per-device install / last-seen timestamps reveal when the real
+        # heat pump was commissioned and when the snapshot was taken.
+        if "first_data" in node:
+            node["first_data"] = REPLACEMENTS["first_data"]
+        if "last_data" in node:
+            node["last_data"] = REPLACEMENTS["last_data"]
         for v in node.values():
             sanitize_address_and_name(v)
     elif isinstance(node, list):

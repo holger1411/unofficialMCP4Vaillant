@@ -281,8 +281,8 @@
       "emf_valid": true,
       "device_serial_number": "00000000000000000000A0",
       "device_type": "HEATPUMP",
-      "first_data": "2026-04-16T10:29:40.082Z",
-      "last_data": "2026-05-09T16:44:55.889Z",
+      "first_data": "2024-01-01T00:00:00Z",
+      "last_data": "2024-01-21T00:00:00Z",
       "data": [
         {
           "operation_mode": "DOMESTIC_HOT_WATER",
@@ -346,8 +346,8 @@
       "emf_valid": true,
       "device_serial_number": "00000000000000000000A0",
       "device_type": "ELECTRIC_AUXILIARY_HEATER",
-      "first_data": "2026-04-16T10:30:31.613Z",
-      "last_data": "2026-05-09T16:29:01.883Z",
+      "first_data": "2024-01-01T00:00:00Z",
+      "last_data": "2024-01-21T00:00:00Z",
       "data": [
         {
           "operation_mode": "DOMESTIC_HOT_WATER",
@@ -704,8 +704,8 @@
       "device_serial_number": "00000000000000000000A0",
       "type": "primary_heat_generator",
       "device_type": "HEATPUMP",
-      "first_data": "datetime.datetime(2026, 4, 16, 12, 29, 40, 82000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
-      "last_data": "datetime.datetime(2026, 5, 9, 18, 44, 55, 889000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "first_data": "2024-01-01T00:00:00Z",
+      "last_data": "2024-01-21T00:00:00Z",
       "brand": "vaillant",
       "name": null,
       "product_name": "aroTHERM plus",
@@ -845,8 +845,8 @@
       "device_serial_number": "00000000000000000000A0",
       "type": "electric_backup_heater",
       "device_type": "ELECTRIC_AUXILIARY_HEATER",
-      "first_data": "datetime.datetime(2026, 4, 16, 12, 30, 31, 613000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
-      "last_data": "datetime.datetime(2026, 5, 9, 18, 29, 1, 883000, tzinfo=zoneinfo.ZoneInfo(key='Europe/Berlin'))",
+      "first_data": "2024-01-01T00:00:00Z",
+      "last_data": "2024-01-21T00:00:00Z",
       "brand": "vaillant",
       "name": null,
       "product_name": "uniTOWER plus",
