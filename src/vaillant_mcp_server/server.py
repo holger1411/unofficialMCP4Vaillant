@@ -226,22 +226,27 @@ def _heat_generator_devices(system: Any) -> list[Any]:
 
 
 def _sum_bucket_to_kwh(b: Any) -> float:
-    """Sum a bucket's per-timestamp values, normalizing to kWh.
+    """Return the bucket's energy total in kWh.
 
-    DeviceData.data is list[DeviceDataBucket]; each bucket has a ``value``
-    attribute (float | None).  The real myPyllant API returns values in kWh
-    already, so no unit conversion is applied unless the bucket carries an
-    explicit ``unit`` attribute set to a Wh variant.
+    The myPyllant ``DeviceData`` dataclass carries a pre-computed
+    ``total_consumption`` field — when present it is the authoritative figure
+    for the requested window. Fall back to summing the per-timestamp
+    ``DeviceDataBucket.value`` entries when the total is missing (older
+    myPyllant versions, stubs in tests).
     """
-    points = getattr(b, "data", []) or []
-    total = 0.0
-    for p in points:
-        # Real DeviceDataBucket: attribute access.  Stub fallback: dict access.
-        v = p.get("value") if isinstance(p, dict) else getattr(p, "value", None)
-        if v is None:
-            continue
-        total += float(v)
+    total = getattr(b, "total_consumption", None)
+    if total is not None:
+        result = float(total)
+    else:
+        points = getattr(b, "data", []) or []
+        result = 0.0
+        for p in points:
+            # Real DeviceDataBucket: attribute access. Stub fallback: dict access.
+            v = p.get("value") if isinstance(p, dict) else getattr(p, "value", None)
+            if v is None:
+                continue
+            result += float(v)
     unit = (getattr(b, "unit", "") or "").lower()
     if unit in ("wh", "watt-hour", "watt_hour"):
-        total /= 1000.0
-    return total
+        result /= 1000.0
+    return result
