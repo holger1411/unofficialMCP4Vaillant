@@ -21,7 +21,7 @@ classifiers = [
   "Topic :: Home Automation",
 ]
 dependencies = [
-  "mcp>=1.0.0,<2",
+  "mcp>=1.0.0,<3",
   "myPyllant>=0.9.8,<0.10",
   "aiohttp>=3.9",
 ]
